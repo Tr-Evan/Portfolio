@@ -1,6 +1,6 @@
 import { useEffect, useState, memo } from 'react';
 import { motion } from 'framer-motion';
-import { FiUser, FiCode, FiZap, FiHeart, FiMail, FiGithub } from 'react-icons/fi';
+import { FiUser, FiZap, FiHeart, FiMail, FiGithub } from 'react-icons/fi';
 import Dock from './react-bits/Dock';
 
 function DockNav() {
