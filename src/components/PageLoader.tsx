@@ -42,7 +42,7 @@ function PageLoader({ onDone }: PageLoaderProps) {
           transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
           style={{
             position: 'fixed', inset: 0, zIndex: 9999,
-            background: '#09090e',
+            background: 'var(--bg)',
             display: 'flex', flexDirection: 'column',
             alignItems: 'center', justifyContent: 'center',
             gap: 32,
@@ -58,11 +58,11 @@ function PageLoader({ onDone }: PageLoaderProps) {
             {/* Monogram */}
             <div style={{
               width: 52, height: 52, borderRadius: 14,
-              background: 'linear-gradient(135deg, rgba(129,140,248,0.18), rgba(167,139,250,0.1))',
-              border: '1px solid rgba(129,140,248,0.25)',
+              background: 'var(--primary-dim)',
+              border: '1px solid var(--primary-border)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontFamily: 'var(--font-head)', fontWeight: 800, fontSize: 18,
-              color: 'rgba(129,140,248,0.9)',
+              color: 'var(--primary)',
               letterSpacing: '-0.02em',
             }}>
               AR
@@ -76,7 +76,7 @@ function PageLoader({ onDone }: PageLoaderProps) {
                 transition={{ duration: 0.45, delay: 0.15 }}
                 style={{
                   fontFamily: 'var(--font-head)', fontWeight: 700,
-                  fontSize: 22, color: 'rgba(240,240,248,0.9)',
+                  fontSize: 22, color: 'var(--fg)',
                   letterSpacing: '-0.025em', marginBottom: 4,
                 }}
               >
@@ -88,7 +88,7 @@ function PageLoader({ onDone }: PageLoaderProps) {
                 transition={{ duration: 0.4, delay: 0.3 }}
                 style={{
                   fontFamily: 'var(--font-mono)', fontSize: 11,
-                  color: 'rgba(136,136,168,0.7)',
+                  color: 'var(--fg-2)',
                   letterSpacing: '0.12em',
                 }}
               >
@@ -106,20 +106,20 @@ function PageLoader({ onDone }: PageLoaderProps) {
           >
             <div style={{
               width: '100%', height: 2, borderRadius: 99,
-              background: 'rgba(255,255,255,0.06)', overflow: 'hidden',
+              background: 'var(--border)', overflow: 'hidden',
             }}>
               <motion.div
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
                 style={{
                   height: '100%', borderRadius: 99,
-                  background: 'linear-gradient(90deg, rgba(129,140,248,0.7), rgba(167,139,250,0.9))',
+                  background: 'linear-gradient(90deg, #89683f, #b49362)',
                 }}
               />
             </div>
             <span style={{
               fontFamily: 'var(--font-mono)', fontSize: 10,
-              color: 'rgba(136,136,168,0.5)', letterSpacing: '0.1em',
+              color: 'var(--fg-3)', letterSpacing: '0.1em',
             }}>
               {progress}%
             </span>

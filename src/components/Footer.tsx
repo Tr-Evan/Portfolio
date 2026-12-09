@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiTwitter, FiArrowUp } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiArrowUp } from 'react-icons/fi';
 import { NAV_LINKS, PORTFOLIO_OWNER } from '../utils/constants';
 import GradualBlur from './react-bits/GradualBlur';
 
@@ -58,7 +58,6 @@ function Footer() {
               {[
                 { icon: <FiGithub size={14} />, href: PORTFOLIO_OWNER.github },
                 { icon: <FiLinkedin size={14} />, href: PORTFOLIO_OWNER.linkedin },
-                { icon: <FiTwitter size={14} />, href: PORTFOLIO_OWNER.twitter },
               ].map(({ icon, href }, i) => (
                 <motion.a
                   key={i}

@@ -18,20 +18,20 @@
   --fg-2:    #8888a8;
   --fg-3:    #55556a;
 
-  /* Aurora accents: blue, rose, and gold */
-  --primary:            #60a5fa;
-  --primary-foreground: #09090e;
-  --primary-dim:        rgba(96, 165, 250, 0.12);
-  --primary-border:     rgba(96, 165, 250, 0.35);
-  --secondary:          #f472b6;
+  /* Restrained bronze accent */
+  --primary:              #89683f;
+  --primary-foreground:   #09090e;
+  --primary-dim:          rgba(137, 104, 63, 0.12);
+  --primary-border:       rgba(137, 104, 63, 0.3);
+  --secondary:            #89683f;
   --secondary-foreground: #09090e;
-  --secondary-dim:      rgba(244, 114, 182, 0.12);
-  --accent:             #facc15;
-  --accent-foreground:  #09090e;
-  --accent-dim:         rgba(250, 204, 21, 0.12);
-  --accent-border:      rgba(250, 204, 21, 0.35);
-  --ring:               #60a5fa;
-  --ring-dim:           rgba(96, 165, 250, 0.28);
+  --secondary-dim:        rgba(137, 104, 63, 0.1);
+  --accent:               #89683f;
+  --accent-foreground:    #09090e;
+  --accent-dim:           rgba(137, 104, 63, 0.1);
+  --accent-border:        rgba(137, 104, 63, 0.3);
+  --ring:                 #89683f;
+  --ring-dim:             rgba(137, 104, 63, 0.2);
 
   /* Ease */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -41,8 +41,6 @@
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
-
-/* light theme removed — dark only */
 
 /* ─── Reset ──────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -239,7 +237,7 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--fg); }
 
 /* ─── Gradient text ──────────────────────────────────────────── */
 .grad {
-  background: linear-gradient(110deg, var(--primary) 15%, var(--secondary) 58%, var(--accent) 100%);
+  background: linear-gradient(110deg, #89683f 15%, #aa8b61 58%, #c4ad8b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

@@ -93,9 +93,9 @@ function DockLabel({ children, className = '', isHovered }: DockLabelProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.15 }}
-          className={`${className} absolute top-full mt-1.5 left-1/2 w-fit whitespace-pre rounded-lg border border-white/10 bg-[#0d0d14]/90 px-2.5 py-1 text-[11px] text-white/75`}
+          className={`${className} absolute top-full mt-1.5 left-1/2 w-fit whitespace-pre rounded-lg border px-2.5 py-1 text-[11px] shadow-md`}
           role="tooltip"
-          style={{ x: '-50%', fontFamily: 'var(--font-body)', backdropFilter: 'blur(8px)' }}
+          style={{ x: '-50%', fontFamily: 'var(--font-body)', backdropFilter: 'blur(8px)', background: 'rgba(13,13,20,0.9)', borderColor: 'var(--border)', color: 'var(--fg)' }}
         >
           {children}
         </motion.div>
@@ -136,7 +136,7 @@ export default function Dock({
           background: 'rgba(10,10,16,0.78)',
           backdropFilter: 'blur(28px)',
           WebkitBackdropFilter: 'blur(28px)',
-          border: '1px solid rgba(255,255,255,0.09)',
+          border: '1px solid var(--border)',
           boxShadow: '0 4px 24px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.05) inset',
         }}
         role="toolbar"

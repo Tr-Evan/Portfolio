@@ -24,8 +24,16 @@ export default memo(function HeroSection() {
     <section ref={sectionRef} id="hero" style={{ position: 'relative', minHeight: '100svh', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
 
       {/* Aurora background */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 }}>
-        <Aurora colorStops={['#3B82F6', '#EC4899', '#EAB308']} blend={1} amplitude={1} speed={0.5} />
+      <div style={{
+        position: 'absolute', inset: 0, zIndex: 0,
+        background: [
+          'radial-gradient(ellipse at 78% 24%, rgba(108, 91, 255, 0.24), transparent 38%)',
+          'radial-gradient(ellipse at 14% 82%, rgba(73, 91, 120, 0.22), transparent 42%)',
+          'radial-gradient(ellipse at 52% 0%, rgba(255, 255, 255, 0.09), transparent 38%)',
+          'linear-gradient(145deg, #151720 0%, #0b0c12 54%, #08090e 100%)',
+        ].join(', '),
+      }}>
+        <Aurora colorStops={['#f7f8fb', '#9da9bd', '#8a7bff']} blend={0.68} amplitude={0.9} speed={0.45} />
       </div>
 
       {/* Minimal vignette */}
@@ -42,12 +50,12 @@ export default memo(function HeroSection() {
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 11, fontFamily: 'var(--font-mono)',
             padding: '5px 14px', borderRadius: 8,
-            background: 'rgba(74,222,128,0.07)', border: '1px solid rgba(74,222,128,0.18)', color: '#4ade80',
+            background: 'var(--primary-dim)', border: '1px solid var(--primary-border)', color: 'var(--primary)',
           }}>
             <motion.span
               animate={inView ? { opacity: [1, 0.3, 1] } : { opacity: 1 }}
               transition={inView ? { duration: 1.8, repeat: Infinity } : { duration: 0.3 }}
-              style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ade80', display: 'inline-block' }} />
+              style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--primary)', display: 'inline-block' }} />
             Disponible oct. 2026
           </span>
           <span style={{
@@ -55,12 +63,12 @@ export default memo(function HeroSection() {
             padding: '5px 12px', borderRadius: 8,
             background: 'var(--primary-dim)', border: '1px solid var(--primary-border)', color: 'var(--primary)',
           }}>
-            🎯 CDI · CDD
+            CDI · CDD
           </span>
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontFamily: 'var(--font-mono)',
             padding: '5px 12px', borderRadius: 8,
-            background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: 'var(--fg-3)',
+            background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border)', color: 'var(--fg-3)',
           }}>
             <FiMapPin size={11} /> {PORTFOLIO_OWNER.location}
           </span>
@@ -115,7 +123,7 @@ export default memo(function HeroSection() {
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <FiGithub size={13} /> GitHub
               </a>
-              <a href="#" className="btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <a href={PORTFOLIO_OWNER.cv} download="CV-Evan-Troget-2026.pdf" className="btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <FiDownload size={13} /> CV PDF
               </a>
             </motion.div>
@@ -125,13 +133,13 @@ export default memo(function HeroSection() {
           <motion.div {...FADE(0.2)} className="hero-stats-card" style={{ width: 200, flexShrink: 0 }}>
             <div style={{
               background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              border: '1px solid var(--border)',
               borderRadius: 16, overflow: 'hidden',
             }}>
               {stats.map(({ v, l }, i) => (
                 <div key={l} style={{
                   padding: '16px 20px',
-                  borderBottom: i < stats.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none',
+                  borderBottom: i < stats.length - 1 ? '1px solid var(--border)' : 'none',
                 }}>
                   <p style={{ fontFamily: 'var(--font-head)', fontWeight: 700, fontSize: 15, color: 'var(--fg)', lineHeight: 1.1, marginBottom: 3 }}>{v}</p>
                   <p style={{ fontSize: 10.5, color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}>{l}</p>
@@ -144,7 +152,7 @@ export default memo(function HeroSection() {
         {/* Socials */}
         <motion.div {...FADE(0.45)} style={{
           display: 'flex', gap: 12, marginTop: 48, paddingTop: 28,
-          borderTop: '1px solid rgba(255,255,255,0.07)', alignItems: 'center', flexWrap: 'wrap',
+          borderTop: '1px solid var(--border)', alignItems: 'center', flexWrap: 'wrap',
         }}>
           {[
             { icon: <FiGithub size={15} />,   href: PORTFOLIO_OWNER.github,   label: 'GitHub' },

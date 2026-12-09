@@ -11,17 +11,11 @@ const fadeUp = {
   show:   { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
 };
 
-const CARD_COLORS: Record<string, string[]> = {
-  '#818cf8': ['#60a5fa', '#f472b6', '#facc15'],
-  '#34d399': ['#34d399', '#60a5fa', '#f472b6'],
-  '#60a5fa': ['#60a5fa', '#f472b6', '#facc15'],
-  '#f59e0b': ['#facc15', '#60a5fa', '#f472b6'],
-  '#a78bfa': ['#f472b6', '#60a5fa', '#facc15'],
-};
+const CARD_COLORS = ['#89683f', '#aa8b61', '#c4ad8b'];
 
 function ProjectCard({ project, index }: { project: typeof PROJECTS[0]; index: number }) {
   const [hovered, setHovered] = useState(false);
-  const colors = CARD_COLORS[project.color] ?? ['#60a5fa', '#f472b6', '#facc15'];
+  const colors = CARD_COLORS;
 
   return (
     <motion.div
@@ -35,7 +29,7 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[0]; index: n
         backgroundColor="var(--card)"
         borderRadius={14}
         colors={colors}
-        glowColor="220 70 70"
+        glowColor="35 34 42"
         glowRadius={50}
         glowIntensity={0.8}
         edgeSensitivity={20}

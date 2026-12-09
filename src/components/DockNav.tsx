@@ -15,10 +15,10 @@ function DockNav() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   const navItems = [
-    { icon: <FiUser size={16} style={{ color: 'rgba(255,255,255,0.7)' }} />,   label: 'À propos', onClick: () => go('about') },
-    { icon: <FiCode size={16} style={{ color: 'rgba(255,255,255,0.7)' }} />,   label: 'Projets',  onClick: () => go('projects') },
-    { icon: <FiZap  size={16} style={{ color: 'rgba(255,255,255,0.7)' }} />,   label: 'Stack',    onClick: () => go('skills') },
-    { icon: <FiHeart size={16} style={{ color: 'rgba(255,255,255,0.7)' }} />,  label: 'Passions', onClick: () => go('passions') },
+    { icon: <FiUser size={16} style={{ color: 'var(--fg-2)' }} />,   label: 'À propos', onClick: () => go('about') },
+    // { icon: <FiCode size={16} style={{ color: 'var(--fg-2)' }} />,   label: 'Projets',  onClick: () => go('projects') },
+    { icon: <FiZap  size={16} style={{ color: 'var(--fg-2)' }} />,   label: 'Stack',    onClick: () => go('skills') },
+    { icon: <FiHeart size={16} style={{ color: 'var(--fg-2)' }} />,  label: 'Passions', onClick: () => go('passions') },
     // Visual separator — contact item styled with accent
     {
       icon: <FiMail size={16} style={{ color: 'var(--primary)' }} />,
@@ -26,7 +26,7 @@ function DockNav() {
       onClick: () => go('contact'),
       className: 'ring-1 ring-[var(--primary)]/25 bg-[var(--primary)]/[0.08]',
     },
-    { icon: <FiGithub size={15} style={{ color: 'rgba(255,255,255,0.5)' }} />, label: 'GitHub', onClick: () => window.open('https://github.com/Tr-Evan', '_blank', 'noopener') },
+    { icon: <FiGithub size={15} style={{ color: 'var(--fg-3)' }} />, label: 'GitHub', onClick: () => window.open('https://github.com/Tr-Evan', '_blank', 'noopener') },
   ];
 
   return (

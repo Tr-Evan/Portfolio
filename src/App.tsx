@@ -47,7 +47,7 @@ export default function App() {
         <main>
           <HeroSection />
           <AboutSection />
-          <ProjectsSection />
+          {/* <ProjectsSection /> */}
           <SkillsSection />
           <PassionsSection />
           <ContactSection />

@@ -1,9 +1,11 @@
-import { useState, useRef, useCallback, memo } from 'react';
+import { useState, useRef, useCallback, memo, type FormEvent } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { FiSend, FiCheck, FiMail, FiMapPin, FiGithub, FiLinkedin, FiDownload, FiCalendar, FiPaperclip, FiX, FiFileText } from 'react-icons/fi';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { PORTFOLIO_OWNER } from '../utils/constants';
 import BorderGlow from './react-bits/BorderGlow';
+
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
 const EASE = [0.4, 0, 0.2, 1] as const;
 const fadeUp = {
@@ -20,7 +22,7 @@ function Field({ label, name, value, onChange, error, multiline, type = 'text' }
   const [focused, setFocused] = useState(false);
   const s = {
     width: '100%', background: 'transparent',
-    border: `1px solid ${error ? 'rgba(248,113,113,0.45)' : focused ? 'var(--ring)' : 'var(--border)'}`,
+    border: `1px solid ${error ? 'var(--accent-border)' : focused ? 'var(--ring)' : 'var(--border)'}`,
     borderRadius: 10, color: 'var(--fg)', padding: '13px 15px',
     fontFamily: 'var(--font-body)', fontSize: 14, outline: 'none', resize: 'none' as const,
     transition: 'border-color .2s, box-shadow .2s',
@@ -37,7 +39,7 @@ function Field({ label, name, value, onChange, error, multiline, type = 'text' }
       }
       <AnimatePresence>
         {error && <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-          style={{ fontSize: 12, color: 'rgb(248,113,113)', marginTop: 5 }}>{error}</motion.p>}
+          style={{ fontSize: 12, color: 'var(--accent)', marginTop: 5 }}>{error}</motion.p>}
       </AnimatePresence>
     </div>
   );
@@ -141,6 +143,7 @@ function ContactSection() {
   const [files,   setFiles]   = useState<File[]>([]);
   const [loading, setLoading] = useState(false);
   const [done,    setDone]    = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [ref, visible] = useScrollAnimation<HTMLDivElement>();
 
   const set = (k: keyof F) => (v: string) => {
@@ -156,9 +159,45 @@ function ContactSection() {
     setErrors(e); return !Object.keys(e).length;
   };
 
-  const submit = (e: { preventDefault(): void }) => {
-    e.preventDefault(); if (!validate()) return;
-    setLoading(true); setTimeout(() => { setLoading(false); setDone(true); }, 1500);
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!validate()) return;
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setSubmitError('Le formulaire de contact n’est pas encore configuré. Réessayez plus tard.');
+      return;
+    }
+
+    setSubmitError('');
+    setLoading(true);
+
+    const data = new FormData();
+    data.append('access_key', WEB3FORMS_ACCESS_KEY);
+    data.append('subject', `Nouveau message de ${form.name} depuis le portfolio`);
+    data.append('name', form.name);
+    data.append('company', form.company);
+    data.append('email', form.email);
+    data.append('message', form.message);
+    files.forEach((file) => data.append('attachment', file, file.name));
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      });
+      const result: { success?: boolean; message?: string } = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Le message n’a pas pu être envoyé. Réessayez plus tard.');
+      }
+
+      setDone(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error
+        ? error.message
+        : 'Une erreur est survenue pendant l’envoi. Réessayez plus tard.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const highlights = [
@@ -191,7 +230,7 @@ function ContactSection() {
           {highlights.map(({ icon, text }) => (
             <div key={text} style={{
               display: 'flex', alignItems: 'center', gap: 10, padding: '13px 16px', borderRadius: 12,
-              background: 'rgba(129,140,248,0.04)', border: '1px solid rgba(129,140,248,0.1)',
+              background: 'var(--primary-dim)', border: '1px solid var(--primary-border)',
             }}>
               <span style={{ fontSize: 16, flexShrink: 0 }}>{icon}</span>
               <span style={{ fontSize: 13, color: 'var(--fg-2)', lineHeight: 1.4 }}>{text}</span>
@@ -219,11 +258,11 @@ function ContactSection() {
               </div>
             ))}
 
-            <div className="card" style={{ padding: '13px 16px', display: 'flex', alignItems: 'center', gap: 10, borderColor: 'rgba(74,222,128,0.18)' }}>
+            <div className="card" style={{ padding: '13px 16px', display: 'flex', alignItems: 'center', gap: 10, borderColor: 'var(--primary-border)' }}>
               <motion.span
                 animate={inView ? { opacity: [1, 0.3, 1] } : { opacity: 1 }}
                 transition={inView ? { duration: 1.8, repeat: Infinity } : { duration: 0.3 }}
-                style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ade80', flexShrink: 0 }} />
+                style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--primary)', flexShrink: 0 }} />
               <p style={{ fontSize: 13, color: 'var(--fg-2)' }}>Répond sous <strong style={{ color: 'var(--fg)' }}>24h</strong></p>
             </div>
 
@@ -239,7 +278,7 @@ function ContactSection() {
               ))}
             </div>
 
-            <a href="#" className="btn-ghost" style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center', padding: '11px 0' }}>
+            <a href={PORTFOLIO_OWNER.cv} download="CV-Evan-Troget-2026.pdf" className="btn-ghost" style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center', padding: '11px 0' }}>
               <FiDownload size={13} /> Télécharger le CV (PDF)
             </a>
           </motion.div>
@@ -253,13 +292,13 @@ function ContactSection() {
                 transition={inView ? { duration: 4, repeat: Infinity, ease: 'easeInOut' } : {}}
                 style={{
                   position: 'absolute', inset: -3, borderRadius: 20, zIndex: 0,
-                  background: 'linear-gradient(135deg, rgba(129,140,248,0.22), rgba(167,139,250,0.12), rgba(96,165,250,0.18))',
+                  background: 'linear-gradient(135deg, rgba(137,104,63,0.2), rgba(170,139,97,0.12), rgba(196,173,139,0.18))',
                   filter: 'blur(10px)',
                 }}
               />
 
               <BorderGlow backgroundColor="var(--card)" borderRadius={16} glowRadius={72} glowIntensity={1.2}
-                colors={['#60a5fa', '#f472b6', '#facc15']} edgeSensitivity={8} coneSpread={35} fillOpacity={0.22}>
+                colors={['#89683f', '#aa8b61', '#c4ad8b']} edgeSensitivity={8} coneSpread={35} fillOpacity={0.22}>
                 <div style={{ padding: '28px 28px', position: 'relative', zIndex: 1 }}>
 
                   <AnimatePresence mode="wait">
@@ -267,8 +306,8 @@ function ContactSection() {
                       <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
                         style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '40px 0', gap: 16 }}>
                         <div style={{ width: 52, height: 52, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          background: 'rgba(74,222,128,0.09)', border: '1px solid rgba(74,222,128,0.22)' }}>
-                          <FiCheck size={22} style={{ color: '#4ade80' }} />
+                          background: 'var(--primary-dim)', border: '1px solid var(--primary-border)' }}>
+                          <FiCheck size={22} style={{ color: 'var(--primary)' }} />
                         </div>
                         <div style={{ textAlign: 'center' }}>
                           <p style={{ fontFamily: 'var(--font-head)', fontWeight: 700, fontSize: 16, color: 'var(--fg)', marginBottom: 6 }}>
@@ -276,7 +315,7 @@ function ContactSection() {
                           </p>
                           <p style={{ fontSize: 13, color: 'var(--fg-2)' }}>Je vous réponds dans les 24h.</p>
                         </div>
-                        <button onClick={() => { setDone(false); setForm({ name: '', company: '', email: '', message: '' }); setFiles([]); }}
+                        <button onClick={() => { setDone(false); setSubmitError(''); setForm({ name: '', company: '', email: '', message: '' }); setFiles([]); }}
                           style={{ fontSize: 12, color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer', marginTop: 4 }}>
                           Envoyer un autre message →
                         </button>
@@ -295,6 +334,12 @@ function ContactSection() {
                         {/* File attachment */}
                         <FileDropZone files={files} setFiles={setFiles} />
 
+                        {submitError && (
+                          <p role="alert" style={{ fontSize: 13, color: 'var(--accent)', lineHeight: 1.5 }}>
+                            {submitError}
+                          </p>
+                        )}
+
                         <button type="submit" disabled={loading} className="btn-primary"
                           style={{ justifyContent: 'center', gap: 8, padding: '13px', borderRadius: 11,
                             opacity: loading ? 0.65 : 1, cursor: loading ? 'not-allowed' : 'pointer', fontSize: 14,
@@ -302,7 +347,7 @@ function ContactSection() {
                           {loading ? (
                             <>
                               <motion.span animate={{ rotate: 360 }} transition={{ duration: 0.7, repeat: Infinity, ease: 'linear' }}
-                                style={{ width: 15, height: 15, border: '2px solid rgba(0,0,0,0.25)', borderTopColor: '#000', borderRadius: '50%', display: 'inline-block' }} />
+                                style={{ width: 15, height: 15, border: '2px solid rgba(255,255,255,0.38)', borderTopColor: '#ffffff', borderRadius: '50%', display: 'inline-block' }} />
                               Envoi…
                             </>
                           ) : (

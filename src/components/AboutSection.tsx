@@ -41,11 +41,11 @@ function ProfileBioCard() {
   return (
     <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={fadeUp}>
       <BorderGlow backgroundColor="var(--card)" borderRadius={16} glowRadius={50} glowIntensity={0.75}
-        colors={['#60a5fa', '#f472b6', '#facc15']} edgeSensitivity={18} coneSpread={30} fillOpacity={0.28}>
+        colors={['#89683f', '#aa8b61', '#c4ad8b']} edgeSensitivity={18} coneSpread={30} fillOpacity={0.28}>
         <div style={{ overflow: 'hidden', borderRadius: 16 }}>
 
           {/* Photo — large, full width */}
-          <div style={{ position: 'relative', height: 220, overflow: 'hidden' }}>
+          <div style={{ position: 'relative', height: 640, overflow: 'hidden' }}>
             <img
               src={PORTFOLIO_OWNER.avatar}  
               alt={PORTFOLIO_OWNER.name}
@@ -98,7 +98,7 @@ function ProfileBioCard() {
 function ValuePropCard({ icon, title, desc }: { icon: string; title: string; desc: string }) {
   return (
     <BorderGlow backgroundColor="var(--card)" borderRadius={12} glowRadius={36} glowIntensity={0.7}
-      colors={['#60a5fa', '#f472b6', '#facc15']} edgeSensitivity={25} coneSpread={30} fillOpacity={0.3}>
+      colors={['#89683f', '#aa8b61', '#c4ad8b']} edgeSensitivity={25} coneSpread={30} fillOpacity={0.3}>
       <div style={{ padding: '18px 18px' }}>
         <span style={{ fontSize: 18, display: 'block', marginBottom: 10 }}>{icon}</span>
         <p style={{ fontFamily: 'var(--font-head)', fontWeight: 600, fontSize: 13, color: 'var(--fg)', marginBottom: 5 }}>{title}</p>
@@ -127,11 +127,12 @@ function AboutSection() {
 
             <ProfileBioCard />
 
-            <motion.button initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
+            <motion.a href={PORTFOLIO_OWNER.cv} download="CV-Evan-Troget-2026.pdf"
+              initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
               whileHover={{ opacity: 0.78 }} whileTap={{ scale: 0.98 }}
               className="btn-ghost" style={{ justifyContent: 'center', gap: 8, padding: '12px 0' }}>
               <FiDownload size={13} /> Télécharger le CV (PDF)
-            </motion.button>
+            </motion.a>
 
             <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}>
               <p className="label" style={{ marginBottom: 16 }}>Ce que j'apporte</p>
